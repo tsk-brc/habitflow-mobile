@@ -17,7 +17,7 @@ React Native / Expo / TypeScript で作成した、毎日の習慣を記録・�
 
 | カテゴリ    | 技術                           |
 | ------- | ---------------------------- |
-| フレームワーク | React Native + Expo (SDK 54) |
+| フレームワーク | React Native + Expo (SDK 58) |
 | 言語      | TypeScript                   |
 | ルーティング  | Expo Router                  |
 | 状態管理    | Zustand                      |
