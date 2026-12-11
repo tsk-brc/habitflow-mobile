@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  # 別のPRのブランチに積んだPRでも動かすため、PRは向き先のブランチで絞らない
+  pull_request:
+
+permissions:
+  contents: read
+
+# ジョブ名はmainのルールセットの必須チェックに使う。変えるときはルールセットも直す
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npx expo install --check
+      - run: npx expo-doctor
+      # moderateで止めると、Expo CLIが依存するパッケージの、こちらでは直せない指摘でも落ちるため
+      - run: npm audit --audit-level=high
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --ci --coverage
