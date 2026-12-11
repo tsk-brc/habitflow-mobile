@@ -1,4 +1,5 @@
 import type { HabitLog, DateString } from '@/types/habit';
+import { formatDate, parseDate } from '@/utils/date';
 
 /** Check if a habit is done on a specific date */
 export function isDone(logs: HabitLog[], habitId: string, date: DateString): boolean {
@@ -22,7 +23,7 @@ export function completionRate(logs: HabitLog[], habitId: string, dates: DateStr
  * If today is not done, count from yesterday backwards.
  */
 export function currentStreak(logs: HabitLog[], habitId: string, todayStr: DateString): number {
-  const d = new Date(todayStr);
+  const d = parseDate(todayStr);
   const todayDone = isDone(logs, habitId, todayStr);
 
   if (!todayDone) {
@@ -31,7 +32,7 @@ export function currentStreak(logs: HabitLog[], habitId: string, todayStr: DateS
 
   let streak = 0;
   for (let i = 0; i < 365; i++) {
-    if (isDone(logs, habitId, formatDateLocal(d))) {
+    if (isDone(logs, habitId, formatDate(d))) {
       streak++;
       d.setDate(d.getDate() - 1);
     } else {
@@ -39,11 +40,4 @@ export function currentStreak(logs: HabitLog[], habitId: string, todayStr: DateS
     }
   }
   return streak;
-}
-
-function formatDateLocal(date: Date): DateString {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const dd = String(date.getDate()).padStart(2, '0');
-  return `${y}-${m}-${dd}`;
 }

@@ -2,7 +2,7 @@ import { View, Text, StyleSheet, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useHabitStore } from '@/store/habitStore';
 import { completionRate, currentStreak, completedCount } from '@/utils/selectors';
-import { pastDays, today } from '@/utils/date';
+import { parseDate, pastDays, today } from '@/utils/date';
 
 export default function StatsScreen() {
   const habits = useHabitStore((s) => s.habits);
@@ -127,7 +127,7 @@ export default function StatsScreen() {
                         ]}
                       />
                       <Text style={styles.dotLabel}>
-                        {['日', '月', '火', '水', '木', '金', '土'][new Date(date).getDay()]}
+                        {['日', '月', '火', '水', '木', '金', '土'][parseDate(date).getDay()]}
                       </Text>
                     </View>
                   );
