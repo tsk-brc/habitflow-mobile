@@ -25,7 +25,7 @@ jobs:
       - run: npm run typecheck
       - run: npx expo install --check
       - run: npx expo-doctor
-      # moderateで止めると、Expo CLIが依存するパッケージの、こちらでは直せない指摘でも落ちるため
+      # moderateで止めると、Expo CLIやJestが依存するパッケージの、こちらでは直せない指摘でも落ちるため
       - run: npm audit --audit-level=high
 
   test:
