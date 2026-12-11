@@ -45,9 +45,7 @@ export const useHabitStore = create<HabitStore>((set, get) => ({
   },
 
   editHabit: (id, fields) => {
-    const habits = get().habits.map((h) =>
-      h.id === id ? { ...h, ...fields } : h,
-    );
+    const habits = get().habits.map((h) => (h.id === id ? { ...h, ...fields } : h));
     set({ habits });
     saveJSON(KEYS.HABITS, habits);
   },
