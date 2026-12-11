@@ -24,3 +24,12 @@ export function pastDays(n: number): DateString[] {
   }
   return result;
 }
+
+/**
+ * "YYYY-MM-DD"を端末のタイムゾーンの0時として読む。
+ * new Date("YYYY-MM-DD")はUTCの0時として読まれ、UTCより西のタイムゾーンでは前日になる
+ */
+export function parseDate(date: DateString): Date {
+  const [y, m, d] = date.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
