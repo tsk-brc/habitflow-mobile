@@ -42,7 +42,7 @@ describe('today / pastDays', () => {
     jest.useFakeTimers({ now: new Date(2026, 0, 2, 23, 30) });
   });
 
-  it('today は端末のタイムゾーンの今日を返す', () => {
+  it('todayは端末のタイムゾーンの今日を返す', () => {
     expect(today()).toBe('2026-01-02');
   });
 
