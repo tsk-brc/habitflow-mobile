@@ -25,7 +25,8 @@ export default function StatsScreen() {
     );
   }
 
-  const totalRate7 = habits.reduce((sum, h) => sum + completionRate(logs, h.id, last7), 0) / habits.length;
+  const totalRate7 =
+    habits.reduce((sum, h) => sum + completionRate(logs, h.id, last7), 0) / habits.length;
   const totalDone30 = habits.reduce((sum, h) => sum + completedCount(logs, h.id, last30), 0);
   const bestStreak = Math.max(...habits.map((h) => currentStreak(logs, h.id, todayStr)), 0);
 
@@ -72,7 +73,9 @@ export default function StatsScreen() {
                 <View style={[styles.emojiContainer, { backgroundColor: item.color + '18' }]}>
                   <Text style={styles.emoji}>{item.emoji}</Text>
                 </View>
-                <Text style={styles.habitName} numberOfLines={1}>{item.name}</Text>
+                <Text style={styles.habitName} numberOfLines={1}>
+                  {item.name}
+                </Text>
                 {streak > 0 && (
                   <View style={styles.streakBadge}>
                     <Text style={styles.streakBadgeText}>{streak}日連続</Text>
@@ -100,15 +103,21 @@ export default function StatsScreen() {
 
               {/* Progress Bar */}
               <View style={styles.barContainer}>
-                <View style={[styles.bar, { width: `${Math.max(rate7 * 100, rate7 > 0 ? 3 : 0)}%`, backgroundColor: item.color }]} />
+                <View
+                  style={[
+                    styles.bar,
+                    {
+                      width: `${Math.max(rate7 * 100, rate7 > 0 ? 3 : 0)}%`,
+                      backgroundColor: item.color,
+                    },
+                  ]}
+                />
               </View>
 
               {/* 7-day dots */}
               <View style={styles.dotsRow}>
                 {last7.map((date) => {
-                  const done = logs.some(
-                    (l) => l.habitId === item.id && l.date === date && l.done,
-                  );
+                  const done = logs.some((l) => l.habitId === item.id && l.date === date && l.done);
                   return (
                     <View key={date} style={styles.dotWrapper}>
                       <View

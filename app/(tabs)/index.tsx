@@ -53,13 +53,8 @@ export default function TodayScreen() {
         <View style={styles.empty}>
           <Text style={styles.emptyIcon}>{'🌱'}</Text>
           <Text style={styles.emptyTitle}>習慣をはじめよう</Text>
-          <Text style={styles.emptyBody}>
-            毎日の小さな積み重ねが{'\n'}大きな変化につながります
-          </Text>
-          <TouchableOpacity
-            style={styles.emptyButton}
-            onPress={() => router.push('/habit/new')}
-          >
+          <Text style={styles.emptyBody}>毎日の小さな積み重ねが{'\n'}大きな変化につながります</Text>
+          <TouchableOpacity style={styles.emptyButton} onPress={() => router.push('/habit/new')}>
             <Text style={styles.emptyButtonText}>最初の習慣を追加する</Text>
           </TouchableOpacity>
         </View>
