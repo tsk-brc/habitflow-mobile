@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: '/'
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    # Expo SDKごとに版の組み合わせが決まっていて、1つだけ上げるとCIのnpx expo install --checkが落ちる。
+    # SDKを上げるときに`npx expo install expo@^<SDKの版>.0.0 --fix`でまとめて上げる。
+    # npx expo installが版を決めるパッケージを追加したら、ここにも足す
+    ignore:
+      - dependency-name: 'expo'
+      - dependency-name: 'expo-*'
+      - dependency-name: 'react'
+      - dependency-name: 'react-dom'
+      - dependency-name: 'react-native'
+      - dependency-name: 'react-native-*'
+      - dependency-name: '@react-native-async-storage/async-storage'
+      - dependency-name: '@types/react'
+      - dependency-name: 'typescript'
+      - dependency-name: 'jest'
+      - dependency-name: '@types/jest'
+      - dependency-name: 'jest-expo'
+      - dependency-name: 'eslint-config-expo'
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      github-actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch
