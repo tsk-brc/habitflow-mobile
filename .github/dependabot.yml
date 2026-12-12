@@ -27,6 +27,11 @@ updates:
       - dependency-name: '@types/jest'
       - dependency-name: 'jest-expo'
       - dependency-name: 'eslint-config-expo'
+      # eslint-config-expoが使うeslint-plugin-reactは、ESLint 10で削除されたAPIを呼ぶため、lintが動かない。
+      # eslint-config-expoのpeerDependenciesでESLint 10が許されたら外す
+      - dependency-name: 'eslint'
+        update-types:
+          - 'version-update:semver-major'
   - package-ecosystem: github-actions
     directory: '/'
     schedule:
