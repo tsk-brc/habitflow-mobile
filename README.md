@@ -42,8 +42,15 @@ Zustand のストアには state と actions のみを持たせ、達成率や�
 
 ## セットアップ
 
+### 前提条件
+
+- Node.js 26（`.nvmrc`と`package.json`の`engines`で指定しています）
+- 動作確認には、Expo SDK 58に対応したExpo Go
+
+### インストールと起動
+
 ```bash
-git clone https://github.com/<your-username>/habitflow-mobile.git
+git clone https://github.com/tsk-brc/habitflow-mobile.git
 cd habitflow-mobile
 npm install
 npx expo start
@@ -51,6 +58,20 @@ npx expo start
 
 Expo Go アプリで QR コードを読み取るか、`i` で iOS シミュレーター、`a` で Android エミュレーターを起動できます。
 
+## テスト
+
+```bash
+npm test                # 全テスト実行
+npm test -- --coverage  # カバレッジを計測して実行
+npm run check           # lint・フォーマット・型・Expo SDKの版のチェックと、全テスト
+```
+
+テストは、タイムゾーンを`America/Los_Angeles`にして実行します。日付をUTCとして読む誤りは、日本時間では日付がずれず見つからないためです。
+
+`--coverage`を付けると、`coverage/index.html`にレポートを出力します。CIでは、testジョブの成果物（Artifacts）の`coverage`からレポートをダウンロードできます。行と分岐のカバレッジの数字は、PRのコメントと、CIの実行結果のSummaryにも表示されます。PRのコメントは、pushのたびに最新の数字に書き換わります。
+
+`npm run check`は、CIのlintジョブとtestジョブのチェックを手元でまとめて実行します。CIではこのほかに、`npx expo-doctor`と`npm audit`も実行します。Expo SDKの版のチェック（`npx expo install --check`）は、Expoのサーバーから正しい版を取得するため、ネットワークにつながっている必要があります。
+
 ## ライセンス
 
-MIT
+[MIT](LICENSE)
